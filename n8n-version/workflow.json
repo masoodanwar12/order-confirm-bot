@@ -1,0 +1,227 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {"item": [{"mode": "everyMinute"}]},
+        "documentId": {"__rl": true, "value": "11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50", "mode": "list", "cachedResultName": "order for calling ", "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50/edit?usp=drivesdk"},
+        "sheetName": {"__rl": true, "value": "gid=0", "mode": "list", "cachedResultName": "Sheet1", "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50/edit#gid=0"},
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "98a9f84d-c362-43be-9801-a3ce0434a001",
+      "name": "Google Sheets - Watch New Row",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [-2048, 288],
+      "credentials": {"googleSheetsTriggerOAuth2Api": {"id": "jGiII5wUnhpFTcs4", "name": "Google Sheets Trigger OAuth2 API"}}
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": false, "leftValue": "", "typeValidation": "strict", "version": 1},
+          "conditions": [{"id": "cond-gs-001", "leftValue": "={{ $json.call_status }}", "rightValue": "waiting", "operator": {"type": "string", "operation": "equals"}}],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5be0676e-d205-4670-a125-895ad0ea07bd",
+      "name": "IF - New Unprocessed Order?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [-1824, 288]
+    },
+    {
+      "parameters": {"options": {}},
+      "id": "d2a63081-6b9e-4f96-84a2-9bade672ef84",
+      "name": "Set - Order Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [-1600, 192]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {"__rl": true, "value": "11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50", "mode": "list", "cachedResultName": "order for calling ", "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50/edit?usp=drivesdk"},
+        "sheetName": {"__rl": true, "value": "gid=0", "mode": "list", "cachedResultName": "Sheet1", "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50/edit#gid=0"},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {"call_status": "processing", "row_number": 0},
+          "matchingColumns": ["order_id"],
+          "schema": [
+            {"id": "order_id", "displayName": "order_id", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "customer_name", "displayName": "customer_name", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "phone", "displayName": "phone", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "items", "displayName": "items", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "total_price", "displayName": "total_price", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "order_time", "displayName": "order_time", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "status", "displayName": "status", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "call_status", "displayName": "call_status", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true},
+            {"id": "call_sid", "displayName": "call_sid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "called_at", "displayName": "called_at", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "row_number", "displayName": "row_number", "required": false, "defaultMatch": false, "display": true, "type": "number", "canBeUsedToMatch": true, "readOnly": true, "removed": false}
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c50791cd-cefc-4bba-abb8-4364b0590262",
+      "name": "Sheets - Mark Processing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [-1392, 192],
+      "credentials": {"googleSheetsOAuth2Api": {"id": "QQQoWD3iJKRYNHZr", "name": "Google Sheets OAuth2 API"}}
+    },
+    {
+      "parameters": {"amount": 20, "unit": "seconds"},
+      "id": "665b239a-c2f0-4b9b-abfd-524ff5ff16a0",
+      "name": "Wait - 1 Hour",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [-1168, 192],
+      "webhookId": "gs-wait-resume-webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"llama-3.1-8b-instant\",\n  \"max_tokens\": 150,\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"You are a friendly customer service agent for an online shop in Pakistan. Generate a SHORT SMS message (max 2 sentences) to confirm an order.\\n\\nCustomer name: {{ $('Set - Order Data').item.json.customer_name }}\\nItems ordered: {{ $('Set - Order Data').item.json.items }}\\nTotal price: Rs.{{ $('Set - Order Data').item.json.total_price }}\\n\\nThe message should:\\n- Greet the customer by name\\n- Mention the order and total price\\n- Be friendly and natural\\n\\nOnly return the message text, nothing else.\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "5b6240bb-2f93-480b-abb6-8e2a16aa4de7",
+      "name": "HTTP Request - Groq AI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [-944, 192],
+      "credentials": {"httpHeaderAuth": {"id": "y81FB4X5La0Ln0VB", "name": "Header Auth account"}}
+    },
+    {
+      "parameters": {"options": {}},
+      "id": "70e84840-3741-477b-ad78-c81957079532",
+      "name": "Set - AI Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [-720, 192]
+    },
+    {
+      "parameters": {
+        "from": "+14155238886",
+        "to": "=+{{ $('Set - Order Data').item.json.phone }}",
+        "toWhatsapp": true,
+        "message": "={{ $json.choices[0].message.content }}",
+        "options": {}
+      },
+      "id": "3cbe9014-4444-47f8-9004-27c461f93ae8",
+      "name": "Twilio - Make Call1",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [-496, 192],
+      "credentials": {"twilioApi": {"id": "u5plC2FxnOJoSPF1", "name": "Twilio account"}}
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 1},
+          "conditions": [{"id": "cond-gs-002", "leftValue": "={{ $json.status }}", "rightValue": "queued", "operator": {"type": "string", "operation": "equals"}}],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ef83f264-08c2-4c29-904a-fa057ba9a3a8",
+      "name": "IF - Call Success?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [-272, 192]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {"__rl": true, "value": "11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50", "mode": "list", "cachedResultName": "order for calling ", "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50/edit?usp=drivesdk"},
+        "sheetName": {"__rl": true, "value": 509908047, "mode": "list", "cachedResultName": "Sheet2", "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50/edit#gid=509908047"},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": ["row_number"],
+          "schema": [
+            {"id": "account_sid", "displayName": "account_sid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "body", "displayName": "body", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "status", "displayName": "status", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "sid", "displayName": "sid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "to", "displayName": "to", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false},
+            {"id": "from", "displayName": "from", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false}
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "21f56f4d-2a8b-4722-a048-fb84bd21cf2a",
+      "name": "Sheets - Mark Called ✅",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [-48, 80],
+      "credentials": {"googleSheetsOAuth2Api": {"id": "QQQoWD3iJKRYNHZr", "name": "Google Sheets OAuth2 API"}}
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {"__rl": true, "value": "11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50", "mode": "list", "cachedResultName": "order for calling ", "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50/edit?usp=drivesdk"},
+        "sheetName": {"__rl": true, "value": "gid=0", "mode": "list", "cachedResultName": "Sheet1", "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11M5f4gKNAUlLtbHPxTpAqKft-vyet13yWD50pHSEg50/edit#gid=0"},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {"call_status": "done", "status": "call_failed", "called_at": "={{ new Date().toISOString() }}"},
+          "matchingColumns": ["order_id"],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "999775f7-cdd7-49b3-aa59-cd7c94afd10f",
+      "name": "Sheets - Mark Failed ❌",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [-48, 304],
+      "credentials": {"googleSheetsOAuth2Api": {"id": "QQQoWD3iJKRYNHZr", "name": "Google Sheets OAuth2 API"}}
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconsole.log('=== GOOGLE SHEETS ORDER COMPLETE ===');\nconsole.log('Order ID   :', item.order_id || 'N/A');\nconsole.log('Status     :', item.status || item.call_status || 'updated');\nconsole.log('Timestamp  :', new Date().toISOString());\nreturn $input.all();"
+      },
+      "id": "2ea7f5af-f157-4191-a41e-a42a82109f14",
+      "name": "Code - Log Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [176, 192]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Order was already processed or has wrong status — skip it silently\nconsole.log('Skipping row — call_status is not \"waiting\":', $input.first().json.call_status);\nreturn [];"
+      },
+      "id": "c5756b3a-5f53-494e-9ad8-00c245f39788",
+      "name": "Code - Skip Duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-1600, 400]
+    }
+  ],
+  "connections": {
+    "Google Sheets - Watch New Row": {"main": [[{"node": "IF - New Unprocessed Order?", "type": "main", "index": 0}]]},
+    "IF - New Unprocessed Order?": {"main": [[{"node": "Set - Order Data", "type": "main", "index": 0}], [{"node": "Code - Skip Duplicate", "type": "main", "index": 0}]]},
+    "Set - Order Data": {"main": [[{"node": "Sheets - Mark Processing", "type": "main", "index": 0}]]},
+    "Sheets - Mark Processing": {"main": [[{"node": "Wait - 1 Hour", "type": "main", "index": 0}]]},
+    "Wait - 1 Hour": {"main": [[{"node": "HTTP Request - Groq AI", "type": "main", "index": 0}]]},
+    "HTTP Request - Groq AI": {"main": [[{"node": "Set - AI Message", "type": "main", "index": 0}]]},
+    "Set - AI Message": {"main": [[{"node": "Twilio - Make Call1", "type": "main", "index": 0}]]},
+    "Twilio - Make Call1": {"main": [[{"node": "IF - Call Success?", "type": "main", "index": 0}]]},
+    "IF - Call Success?": {"main": [[{"node": "Sheets - Mark Called ✅", "type": "main", "index": 0}], [{"node": "Sheets - Mark Failed ❌", "type": "main", "index": 0}]]},
+    "Sheets - Mark Called ✅": {"main": [[{"node": "Code - Log Result", "type": "main", "index": 0}]]},
+    "Sheets - Mark Failed ❌": {"main": [[{"node": "Code - Log Result", "type": "main", "index": 0}]]}
+  },
+  "pinData": {},
+  "meta": {"instanceId": "1b59c55b29db9c814d48c2ba32f17dbd888858db611497b0f777827096175080"}
+}
